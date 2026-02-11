@@ -1,0 +1,286 @@
+/* ===== RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* ===== BODY BACKGROUND (Animated Premium Gradient) ===== */
+body {
+  min-height: 100vh;
+  background: linear-gradient(-45deg, #1e3c72, #2a5298, #764ba2, #667eea);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+  padding: 20px;
+  color: white;
+  transition: 0.4s ease;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Container Center */
+body > * {
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  z-index: 2;
+}
+
+/* ===== HEADINGS ===== */
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+h2 {
+  margin: 20px 0 10px;
+}
+
+/* ===== GLASS CARD STYLE ===== */
+form,
+#eventContainer,
+#demoContent {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+  margin-bottom: 15px;
+  transition: 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+form:hover,
+#eventContainer:hover,
+#demoContent:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.6);
+}
+
+/* Animated Gradient Border */
+form::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+  padding: 2px;
+  background: linear-gradient(45deg, #00f2ff, #4facfe, #764ba2);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  animation: borderRotate 6s linear infinite;
+}
+
+@keyframes borderRotate {
+  0% { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+/* ===== FORM INPUT GROUP ===== */
+.input-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(255,255,255,0.2);
+  color: white;
+  font-size: 14px;
+  transition: 0.3s ease;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* Floating Label */
+.input-group label {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  font-size: 14px;
+  color: #ddd;
+  pointer-events: none;
+  transition: 0.3s ease;
+}
+
+.input-group input:focus + label,
+.input-group input:valid + label,
+.input-group textarea:focus + label,
+.input-group textarea:valid + label {
+  top: -8px;
+  left: 8px;
+  font-size: 12px;
+  background: #2a5298;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+/* Focus Glow */
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+  outline: none;
+  box-shadow: 0 0 15px #00f2ff;
+}
+
+/* ===== BUTTONS ===== */
+button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  margin: 5px 5px 5px 0;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* Submit Button with Shine Effect */
+button[type="submit"] {
+  background: linear-gradient(45deg, #00f2ff, #4facfe);
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+button[type="submit"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.5), transparent);
+  transition: 0.6s;
+}
+
+button[type="submit"]:hover::after {
+  left: 100%;
+}
+
+#clearAllBtn {
+  background: crimson;
+  color: white;
+}
+
+#addSampleBtn {
+  background: #00ff9d;
+  color: black;
+}
+
+/* ===== EVENT GRID ===== */
+#eventContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+/* Event Card */
+.event-card {
+  background: rgba(255,255,255,0.25);
+  padding: 15px;
+  border-radius: 12px;
+  transition: 0.3s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.delete-btn {
+  margin-top: 10px;
+  background: red;
+  color: white;
+}
+
+/* ===== EMPTY STATE ===== */
+.empty-state {
+  text-align: center;
+  font-weight: bold;
+}
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: black;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  opacity: 0;
+  transition: 0.4s;
+  z-index: 5;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(-10px);
+}
+
+/* ===== BUBBLE BACKGROUND ===== */
+.bubble {
+  position: fixed;
+  bottom: -100px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(3px);
+  animation: rise linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-120vh);
+    opacity: 0;
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+form::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+  padding: 2px;
+  background: linear-gradient(45deg, #00f2ff, #4facfe, #764ba2);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  animation: borderRotate 6s linear infinite;
+
+  pointer-events: none;   /* ⭐ IMPORTANT FIX */
+}
